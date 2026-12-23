@@ -299,7 +299,7 @@ goals = [
 resources = [
   { name = "FastAPI tutorial", url = "https://fastapi.tiangolo.com/tutorial/" },
   { name = "Pydantic documentation", url = "https://pydantic.dev/docs/validation/latest/get-started/" },
-  { name = "Docker guide: containerise a Python app", url = "https://docs.docker.com/guides/python/" },
+  { name = "Docker: building best practices", url = "https://docs.docker.com/build/building/best-practices/" },
   { name = "pgexercises - practise PostgreSQL queries", url = "https://pgexercises.com/" },
 ]
 deliverable = "A 'runbook API' (CRUD for synthetic runbooks) with tests, a container image and a green CI pipeline."
@@ -314,7 +314,7 @@ goals = [
   "Structured outputs validated with Pydantic; tool/function calling; count tokens and cost per call",
 ]
 resources = [
-  { name = "3Blue1Brown - neural networks and transformers (visual)", url = "https://www.3blue1brown.com/topics/neural-networks" },
+  { name = "3Blue1Brown - neural networks and transformers (visual)", url = "https://www.3blue1brown.com/?topic=neural-networks" },
   { name = "Anthropic courses on GitHub (prompting, tool use)", url = "https://github.com/anthropics/courses" },
   { name = "Gemini API docs (free tier)", url = "https://aistudio.google.com/docs" },
   { name = "Ollama - run open models on your own machine", url = "https://ollama.com/" },
@@ -360,11 +360,13 @@ phase = 3
 title = "MCP + one agent framework, properly"
 goals = [
   "Model Context Protocol: servers, clients, tools, resources, prompts, auth",
+  "Read the 2026-07-28 spec changes: requests are stateless (no initialize handshake or session id), and Roots, Sampling, Logging and HTTP+SSE are deprecated. Check which spec version your SDK and client support",
   "Build a Python MCP server exposing read-only infra tools (e.g. list resources in your own sandbox subscription / cluster)",
   "Rebuild week 9's agent with one framework (LangGraph or the OpenAI Agents SDK) and write down what got better or worse",
 ]
 resources = [
   { name = "Model Context Protocol documentation", url = "https://modelcontextprotocol.io/" },
+  { name = "MCP specification 2026-07-28: key changes", url = "https://modelcontextprotocol.io/specification/2026-07-28/changelog" },
   { name = "Hugging Face MCP Course (free)", url = "https://huggingface.co/learn/mcp-course" },
   { name = "LangChain Academy - free LangGraph courses", url = "https://academy.langchain.com/" },
   { name = "OpenAI Agents SDK (Python)", url = "https://openai.github.io/openai-agents-python/" },
@@ -385,6 +387,7 @@ resources = [
   { name = "Langfuse docs", url = "https://langfuse.com/docs" },
   { name = "Arize Phoenix docs", url = "https://arize.com/docs/phoenix" },
   { name = "OWASP Top 10 for LLM Applications", url = "https://genai.owasp.org/llm-top-10/" },
+  { name = "OWASP Top 10 for Agentic Applications", url = "https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/" },
   { name = "Anthropic - Contextual retrieval", url = "https://www.anthropic.com/research/contextual-retrieval" },
 ]
 deliverable = "CI job running RAG + agent evals and prompt-injection tests on every PR; README section with the eval table and security notes."
@@ -432,12 +435,13 @@ goals = [
   "Pipeline -> retrieval/agent workflow -> simple UI (Streamlit) -> evals",
   "Deploy into a private 'customer VPC/VNet' with Terraform: private endpoints, logging, least-privilege identities",
   "Write the handover pack: runbook, eval report, cost model, security notes",
+  "Write a one-page adoption plan: who uses it in week 1, the usage and outcome metrics, how feedback reaches you, and how to roll back",
 ]
 resources = [
   { name = "Streamlit documentation", url = "https://docs.streamlit.io/" },
   { name = "Google SRE book (free) - for the runbook and monitoring", url = "https://sre.google/sre-book/table-of-contents/" },
 ]
-deliverable = "Capstone v1.0 running in your sandbox with a full handover pack in the repo."
+deliverable = "Capstone v1.0 running in your sandbox with a full handover pack and adoption plan in the repo."
 
 [[weeks]]
 n = 15
@@ -462,6 +466,7 @@ title = "Interview prep II: LLM system design, decomposition, behavioural, demo"
 goals = [
   "System design for AI: write 6 designs (enterprise RAG, support agent, document pipeline, LLM gateway, agent with approvals, multi-tenant deployment)",
   "Decomposition / customer case mocks with a peer; explain a technical topic to a non-technical 'executive' in 5 minutes",
+  "Client simulation mocks: a peer plays an unhappy customer; ask diagnostic questions first and never promise what you cannot deliver",
   "12 STAR stories from your career (incidents, migrations, DR, difficult clients, leading without authority, a failure)",
   "Record a 3-minute capstone demo video",
 ]
@@ -476,8 +481,9 @@ deliverable = "6 written designs, 12-story bank, 2 recorded mock interviews and 
 [[weeks]]
 n = 17
 phase = 5
-title = "TypeScript + React for FDEs (half of FDE job ads mention it)"
+title = "TypeScript + React for FDEs"
 goals = [
+  "Check current demand first with `fde jobs skills` (on 2026-12-23, 43% of 300 tier A ads from the example config mentioned TypeScript, JavaScript, Node.js or React)",
   "TypeScript for a Python developer: types, async/await, modules, npm",
   "Next.js + the AI SDK: a streaming chat UI with citations on top of your Project 2 API",
   "Practise reading and changing an unfamiliar full-stack repo - a daily FDE task",
@@ -515,7 +521,7 @@ goals = [
 ]
 resources = [
   { name = "PySpark getting started", url = "https://spark.apache.org/docs/latest/api/python/getting_started/index.html" },
-  { name = "Polars user guide", url = "https://docs.pola.rs/" },
+  { name = "Polars user guide", url = "https://docs.polars.io/" },
   { name = "Apache Kafka documentation", url = "https://kafka.apache.org/documentation/" },
 ]
 deliverable = "The same transformation in Polars and PySpark with a timing write-up, plus a small events -> Kafka -> database stream."

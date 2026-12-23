@@ -78,12 +78,12 @@ Levels: 0 none, 1 aware, 2 guided, 3 independent, 4 production, 5 expert.
 **Week 6: Build a production-style API: FastAPI, Pydantic, Postgres, Docker, CI**
 
 - Deliverable: A 'runbook API' (CRUD for synthetic runbooks) with tests, a container image and a green CI pipeline.
-- Resources: [FastAPI tutorial](https://fastapi.tiangolo.com/tutorial/), [Pydantic documentation](https://pydantic.dev/docs/validation/latest/get-started/), [Docker guide: containerise a Python app](https://docs.docker.com/guides/python/), [pgexercises - practise PostgreSQL queries](https://pgexercises.com/)
+- Resources: [FastAPI tutorial](https://fastapi.tiangolo.com/tutorial/), [Pydantic documentation](https://pydantic.dev/docs/validation/latest/get-started/), [Docker: building best practices](https://docs.docker.com/build/building/best-practices/), [pgexercises - practise PostgreSQL queries](https://pgexercises.com/)
 
 **Week 7: How LLMs work + calling LLM APIs: prompts, structured output, tools**
 
 - Deliverable: tfplan-summary v2: an LLM turns the plan into a validated JSON risk summary, and the tool prints the cost of each run.
-- Resources: [3Blue1Brown - neural networks and transformers (visual)](https://www.3blue1brown.com/topics/neural-networks), [Anthropic courses on GitHub (prompting, tool use)](https://github.com/anthropics/courses), [Gemini API docs (free tier)](https://aistudio.google.com/docs), [Ollama - run open models on your own machine](https://ollama.com/)
+- Resources: [3Blue1Brown - neural networks and transformers (visual)](https://www.3blue1brown.com/?topic=neural-networks), [Anthropic courses on GitHub (prompting, tool use)](https://github.com/anthropics/courses), [Gemini API docs (free tier)](https://aistudio.google.com/docs), [Ollama - run open models on your own machine](https://ollama.com/)
 
 **Week 8: RAG + evals + cloud deploy = Project 1 (start tier B applications)**
 
@@ -100,12 +100,12 @@ Levels: 0 none, 1 aware, 2 guided, 3 independent, 4 production, 5 expert.
 **Week 10: MCP + one agent framework, properly**
 
 - Deliverable: Public 'infra-readonly-mcp' repo with tests and a short demo of an agent using it.
-- Resources: [Model Context Protocol documentation](https://modelcontextprotocol.io/), [Hugging Face MCP Course (free)](https://huggingface.co/learn/mcp-course), [LangChain Academy - free LangGraph courses](https://academy.langchain.com/), [OpenAI Agents SDK (Python)](https://openai.github.io/openai-agents-python/)
+- Resources: [Model Context Protocol documentation](https://modelcontextprotocol.io/), [MCP specification 2026-07-28: key changes](https://modelcontextprotocol.io/specification/2026-07-28/changelog), [Hugging Face MCP Course (free)](https://huggingface.co/learn/mcp-course), [LangChain Academy - free LangGraph courses](https://academy.langchain.com/), [OpenAI Agents SDK (Python)](https://openai.github.io/openai-agents-python/)
 
 **Week 11: Evals, tracing, security - and better RAG measured by evals**
 
 - Deliverable: CI job running RAG + agent evals and prompt-injection tests on every PR; README section with the eval table and security notes.
-- Resources: [Langfuse docs](https://langfuse.com/docs), [Arize Phoenix docs](https://arize.com/docs/phoenix), [OWASP Top 10 for LLM Applications](https://genai.owasp.org/llm-top-10/), [Anthropic - Contextual retrieval](https://www.anthropic.com/research/contextual-retrieval)
+- Resources: [Langfuse docs](https://langfuse.com/docs), [Arize Phoenix docs](https://arize.com/docs/phoenix), [OWASP Top 10 for LLM Applications](https://genai.owasp.org/llm-top-10/), [OWASP Top 10 for Agentic Applications](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/), [Anthropic - Contextual retrieval](https://www.anthropic.com/research/contextual-retrieval)
 
 **Week 12: AI data pipelines + LLMOps in production**
 
@@ -121,7 +121,7 @@ Levels: 0 none, 1 aware, 2 guided, 3 independent, 4 production, 5 expert.
 
 **Week 14: Capstone build: deliver into a 'customer environment'**
 
-- Deliverable: Capstone v1.0 running in your sandbox with a full handover pack in the repo.
+- Deliverable: Capstone v1.0 running in your sandbox with a full handover pack and adoption plan in the repo.
 - Resources: [Streamlit documentation](https://docs.streamlit.io/), [Google SRE book (free) - for the runbook and monitoring](https://sre.google/sre-book/table-of-contents/)
 
 **Week 15: Interview prep I: CV, portfolio, coding rounds**
@@ -136,7 +136,7 @@ Levels: 0 none, 1 aware, 2 guided, 3 independent, 4 production, 5 expert.
 
 ### Phase 5: Depth track (while interviewing / in your new job)
 
-**Week 17: TypeScript + React for FDEs (half of FDE job ads mention it)**
+**Week 17: TypeScript + React for FDEs**
 
 - Deliverable: A Next.js front-end for Project 2 with streaming answers and citations, deployed on a free tier.
 - Resources: [TypeScript handbook](https://www.typescriptlang.org/docs/handbook/intro.html), [Next.js Learn (free course)](https://nextjs.org/learn), [AI SDK documentation (TypeScript toolkit for AI apps)](https://ai-sdk.dev/docs)
@@ -149,7 +149,7 @@ Levels: 0 none, 1 aware, 2 guided, 3 independent, 4 production, 5 expert.
 **Week 19: Data engineering II: Spark batch and Kafka streaming**
 
 - Deliverable: The same transformation in Polars and PySpark with a timing write-up, plus a small events -> Kafka -> database stream.
-- Resources: [PySpark getting started](https://spark.apache.org/docs/latest/api/python/getting_started/index.html), [Polars user guide](https://docs.pola.rs/), [Apache Kafka documentation](https://kafka.apache.org/documentation/)
+- Resources: [PySpark getting started](https://spark.apache.org/docs/latest/api/python/getting_started/index.html), [Polars user guide](https://docs.polars.io/), [Apache Kafka documentation](https://kafka.apache.org/documentation/)
 
 **Week 20: Distributed systems fundamentals**
 
