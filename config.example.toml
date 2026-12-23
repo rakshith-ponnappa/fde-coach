@@ -5,7 +5,7 @@
 # then edit config.toml and run: fde jobs fetch
 # Until config.toml exists, the coach reads this file instead.
 #
-# Every company below answered on its public job-board API on 2026-11-10.
+# Every company below answered on its public job-board API on 2026-12-23.
 # To add a company, open its careers page. If a job link contains
 #   boards.greenhouse.io/<slug>  or  job-boards.greenhouse.io/<slug>  -> ats = "greenhouse"
 #   jobs.lever.co/<slug>                                              -> ats = "lever"
@@ -29,7 +29,6 @@ companies = [
   { name = "Glean", ats = "greenhouse", slug = "gleanwork" },
   { name = "Distyl AI", ats = "ashby", slug = "distyl" },
   { name = "Cognition", ats = "ashby", slug = "cognition" },
-  { name = "Cursor", ats = "ashby", slug = "cursor" },
   { name = "Replit", ats = "ashby", slug = "replit" },
   { name = "Lovable", ats = "ashby", slug = "lovable" },
   { name = "Notion", ats = "ashby", slug = "notion" },
@@ -44,7 +43,7 @@ companies = [
   { name = "Giga", ats = "ashby", slug = "gigaml" },
   { name = "Composio", ats = "ashby", slug = "composio" },
   { name = "Exa", ats = "ashby", slug = "exa" },
-  { name = "Tavily", ats = "ashby", slug = "tavily" },
+  { name = "Tavily", ats = "greenhouse", slug = "tavily" },
   { name = "n8n", ats = "ashby", slug = "n8n" },
   { name = "Dust", ats = "ashby", slug = "dust" },
   { name = "Wordsmith", ats = "ashby", slug = "wordsmith" },
@@ -59,7 +58,7 @@ companies = [
   # Voice AI
   { name = "Deepgram", ats = "ashby", slug = "deepgram" },
   { name = "AssemblyAI", ats = "greenhouse", slug = "assemblyai" },
-  { name = "Speechmatics", ats = "greenhouse", slug = "speechmatics" },
+  { name = "Speechmatics", ats = "ashby", slug = "speechmatics" },
   { name = "LiveKit", ats = "ashby", slug = "livekit" },
   { name = "Cartesia", ats = "ashby", slug = "cartesia" },
   { name = "Vapi", ats = "ashby", slug = "vapi" },
@@ -98,7 +97,7 @@ companies = [
   { name = "Crusoe", ats = "ashby", slug = "crusoe" },
   { name = "Lambda", ats = "ashby", slug = "lambda" },
   { name = "SambaNova", ats = "greenhouse", slug = "sambanovasystems" },
-  { name = "Browserbase", ats = "ashby", slug = "browserbase" },
+  { name = "Browserbase", ats = "greenhouse", slug = "browserbaseinc" },
   { name = "E2B", ats = "ashby", slug = "e2b" },
 
   # DevOps / platform companies with FDE or field-engineering teams

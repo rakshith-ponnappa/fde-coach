@@ -10,7 +10,7 @@ platform roles. It combines three things you'd otherwise juggle in spreadsheets:
 
 1. **A 26-week curriculum**: a 16-week sprint from "new to Python" to job-ready, then a 10-week depth track ([overview](docs/CURRICULUM.md)).
 2. **A daily coach**: today's plan, study-hour logging, streaks, skill ratings and weekly progress reports.
-3. **A job finder**: polls the public job-board APIs of 87 AI companies (Greenhouse, Lever, Ashby), ranks roles into tiers, filters by region and flags visa-sponsorship wording.
+3. **A job finder**: polls the public job-board APIs of 86 AI companies (Greenhouse, Lever, Ashby), ranks roles into tiers, filters by region and flags visa-sponsorship wording.
 
 Everything runs on the Python standard library and stores data in a local SQLite file.
 
@@ -53,7 +53,7 @@ flowchart LR
 - **Daily plan and pacing:** works out your current week, whether you're ahead or behind, and your study streak.
 - **Skill tracking:** rate 21 skills from 0 (none) to 5 (expert) against targets.
 - **Job finder:**
-  - Fetches 87 company boards concurrently over public, unauthenticated endpoints.
+  - Fetches 86 company boards concurrently over public, unauthenticated endpoints.
   - **Tiers** roles by title regex (A: FDE/deployment, B: applied AI and AI platform, C: platform/SRE/DevOps) and excludes junior or irrelevant titles.
   - **Region filter** with configurable regexes, plus remote-role handling.
   - **Visa-sponsorship hint**, judged sentence by sentence ("we do sponsor visas" means yes, "unable to offer sponsorship" means no).
