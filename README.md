@@ -52,6 +52,7 @@ flowchart LR
 - **Curriculum as data:** phases, weeks, goals, resources and deliverables live in `curriculum.toml`, and a unit test checks it stays consistent.
 - **Daily plan and pacing:** works out your current week, whether you're ahead or behind, and your study streak.
 - **Skill tracking:** rate 21 skills from 0 (none) to 5 (expert) against targets.
+- **Interview drills:** `fde drill` gives you one decomposition, customer, design or build exercise a day, and `--review` shows follow-up questions and a self-scoring checklist.
 - **Job finder:**
   - Fetches 86 company boards concurrently over public, unauthenticated endpoints.
   - **Tiers** roles by title regex (A: FDE/deployment, B: applied AI and AI platform, C: platform/SRE/DevOps) and excludes junior or irrelevant titles.
@@ -59,6 +60,7 @@ flowchart LR
   - **Visa-sponsorship hint**, judged sentence by sentence ("we do sponsor visas" means yes, "unable to offer sponsorship" means no).
   - **Pipeline tracking** from new to shortlisted, applied, interviewing and offer, with notes.
   - **Market pulse:** which skills recent FDE-style job ads ask for.
+  - **Skill gap:** `fde jobs gap` compares that demand with your own ratings and points to the plan weeks that close the gap.
   - Builds LinkedIn search links for you to open yourself. Nothing is scraped.
 - **Reports:** `fde report --write` saves a dated Markdown progress report.
 
@@ -93,6 +95,8 @@ To run it from anywhere, add `alias fde="/path/to/fde-coach/fde"` to your shell 
 | `fde jobs add COMPANY TITLE URL` | Track a job you found yourself |
 | `fde jobs apply ID [--note]` / `fde jobs status ID STATUS` | Move a job through your pipeline |
 | `fde jobs skills [--days 30]` | Skills that recent FDE-style ads ask for |
+| `fde jobs gap [--tier A] [--days 30]` | What to study next: your ratings against recent ads |
+| `fde drill [--kind KIND] [--review]` | Today's interview drill, then its checklist |
 | `fde jobs links` | LinkedIn and job-site searches to open yourself |
 | `fde report [--write]` | Progress report (optionally saved to `reports/`) |
 
@@ -107,8 +111,16 @@ change it. Until `config.toml` exists, the coach reads the example file.
 | `[search]` | Preferred on-site regions and whether to keep remote roles |
 | `[regions]` | Regexes that map location strings to regions |
 | `[tiers]` | Title regexes for tiers A, B and C, plus `exclude` |
-| `[skill_keywords]` | Regexes counted by `fde jobs skills` |
+| `[skill_keywords]` | Regexes counted by `fde jobs skills` and `fde jobs gap` |
 | `[linkedin]`, `[[links]]` | Search links built by `fde jobs links` |
+
+### How the skill gap is ranked
+
+`fde jobs gap` multiplies the share of stored ads that mention a skill by the levels you still need to
+reach your target. The link from each skill to its keywords and plan weeks is in `curriculum.toml`
+(`market` and `weeks`). If you already have a `config.toml`, copy the new `[skill_keywords]` lines from
+`config.example.toml`; keywords that are missing there are ignored. Keyword matching counts mentions, not
+requirements, so treat the ranking as a guide. Skills that ads rarely name, such as algorithms, are left out.
 
 ### How the job finder behaves
 
@@ -122,8 +134,8 @@ change it. Until `config.toml` exists, the coach reads the example file.
 python3 -m unittest discover -v
 ```
 
-The suite (32 tests) runs offline. HTTP is mocked and temporary directories are used. It covers the
-ATS parsers, tiering, region filters, sponsorship detection, pacing and streak maths, the CLI, and
+The suite (36 tests) runs offline. HTTP is mocked and temporary directories are used. It covers the
+ATS parsers, tiering, region filters, sponsorship detection, pacing and streak maths, skill gaps, drills, the CLI, and
 curriculum consistency.
 
 ## Project layout

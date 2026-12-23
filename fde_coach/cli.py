@@ -244,6 +244,42 @@ def cmd_jobs_skills(args, ctx: Ctx) -> int:
     return 0
 
 
+def cmd_jobs_gap(args, ctx: Ctx) -> int:
+    since = ctx.today - dt.timedelta(days=args.days - 1)
+    tiers = tuple(args.tier.upper()) if args.tier else ("A", "B")
+    checked, demand = jobs.skill_demand(ctx.conn, ctx.config["skill_keywords"], since, tiers)
+    if not checked:
+        print("No job descriptions stored yet. Run: fde jobs fetch")
+        return 0
+    gaps = learning.skill_gaps(learning.skill_table(ctx.conn, ctx.curriculum), checked, demand,
+                               learning.done_weeks(ctx.conn))
+    print(f"Your skills against {checked} tier {'/'.join(tiers)} job ads seen in the last {args.days} days.")
+    print("Ranked by share of ads x levels missing. Ads are matched by keyword, so read shares as a rough guide.")
+    if not gaps:
+        print("  No gaps: every skill these ads mention is at its target.")
+    for g in gaps[: args.limit]:
+        weeks = ", ".join(str(n) for n in g["todo"]) or "all done, practise on a project"
+        print(f"  {g['key']:18} {g['share']:4.0%} of ads   level {g['level']} -> {g['target']}   plan weeks: {weeks}")
+    print("Re-rate yourself: fde skills set KEY LEVEL   |   See a week: fde week show N")
+    return 0
+
+
+def cmd_drill(args, ctx: Ctx) -> int:
+    drill = learning.pick_drill(ctx.curriculum, ctx.today, args.kind)
+    print(f"INTERVIEW DRILL | {drill['kind']} | {drill['minutes']} minutes")
+    print(_wrap(drill["prompt"], "  ", "  "))
+    if not args.review:
+        print("\nSet a timer and answer out loud or on paper. Afterwards run the same command with --review.")
+        return 0
+    print("\nFollow-up questions an interviewer might ask:")
+    for probe in drill["probes"]:
+        print(_wrap(probe, "  - "))
+    print("Score yourself, one point each:")
+    for line in ctx.curriculum["drill_rubrics"][drill["kind"]]:
+        print(_wrap(line, "  [ ] ", "      "))
+    return 0
+
+
 def cmd_jobs_links(args, ctx: Ctx) -> int:
     print("Open these yourself (sites like LinkedIn forbid automated scraping):")
     for label, url in jobs.search_links(ctx.config):
@@ -299,6 +335,11 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--note", default="")
     p.set_defaults(func=cmd_skills)
 
+    p = sub.add_parser("drill", help="today's interview drill (decomposition, client, design or build)")
+    p.add_argument("--kind", help="only this kind of drill")
+    p.add_argument("--review", action="store_true", help="show follow-up questions and the scoring checklist")
+    p.set_defaults(func=cmd_drill)
+
     p = sub.add_parser("jobs", help="find and track jobs")
     jsub = p.add_subparsers(dest="jobs_command", required=True)
     jsub.add_parser("fetch", help="check all company job boards now").set_defaults(func=cmd_jobs_fetch)
@@ -338,6 +379,12 @@ def build_parser() -> argparse.ArgumentParser:
     q = jsub.add_parser("skills", help="which skills recent FDE-style job ads ask for")
     q.add_argument("--days", type=int, default=30)
     q.set_defaults(func=cmd_jobs_skills)
+
+    q = jsub.add_parser("gap", help="what to study next: your skill ratings against recent job ads")
+    q.add_argument("--days", type=int, default=30)
+    q.add_argument("--tier", choices=["A", "B", "C", "a", "b", "c"], help="only ads in this tier (default: A and B)")
+    q.add_argument("--limit", type=int, default=10)
+    q.set_defaults(func=cmd_jobs_gap)
 
     jsub.add_parser("links", help="LinkedIn and job-site searches to open yourself").set_defaults(func=cmd_jobs_links)
 

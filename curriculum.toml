@@ -24,11 +24,15 @@ sunday = [
 # Levels: 0 none, 1 aware, 2 guided, 3 independent, 4 production, 5 expert.
 # Baselines describe the intended starting point (an experienced cloud/platform engineer who is new
 # to Python and AI). Correct them for yourself on day 1 with `fde skills set KEY LEVEL`.
+# market = names under [skill_keywords] in config.toml, and weeks = the plan weeks that teach the
+# skill. `fde jobs gap` uses both; a skill without market is left out of that ranking.
 [[skills]]
 key = "python"
 name = "Python programming"
 baseline = 0
 target = 4
+market = ["Python"]
+weeks = [1, 2, 3, 4, 5]
 
 [[skills]]
 key = "swe"
@@ -47,102 +51,136 @@ key = "sql"
 name = "SQL & databases"
 baseline = 1
 target = 3
+market = ["SQL"]
+weeks = [5, 6]
 
 [[skills]]
 key = "apis"
 name = "APIs & backend services (FastAPI)"
 baseline = 1
 target = 4
+market = ["APIs / backend"]
+weeks = [6, 7]
 
 [[skills]]
 key = "cloud"
 name = "Cloud platforms incl. AI services (Azure / AWS / GCP)"
 baseline = 4
 target = 5
+market = ["Cloud (AWS / Azure / GCP)"]
+weeks = [8, 12, 14]
 
 [[skills]]
 key = "iac_cicd"
 name = "Infrastructure as code & CI/CD"
 baseline = 4
 target = 5
+market = ["Terraform / IaC"]
+weeks = [8, 12, 14]
 
 [[skills]]
 key = "containers"
 name = "Docker & Kubernetes"
 baseline = 3
 target = 4
+market = ["Kubernetes / containers"]
+weeks = [6, 25]
 
 [[skills]]
 key = "llm"
 name = "LLM APIs, prompting & structured outputs"
 baseline = 0
 target = 4
+market = ["LLMs / prompting"]
+weeks = [7]
 
 [[skills]]
 key = "rag"
 name = "RAG & search"
 baseline = 0
 target = 4
+market = ["RAG / retrieval"]
+weeks = [8, 11]
 
 [[skills]]
 key = "agents"
 name = "Agents, tool use & MCP"
 baseline = 0
 target = 4
+market = ["Agents / tool use", "MCP"]
+weeks = [9, 10]
 
 [[skills]]
 key = "evals"
 name = "Evals & LLM observability"
 baseline = 0
 target = 4
+market = ["Evals", "Observability / tracing"]
+weeks = [8, 11]
 
 [[skills]]
 key = "llmops"
 name = "Deploying & operating AI systems (LLMOps, security, cost)"
 baseline = 1
 target = 5
+market = ["Security, compliance & private deployments"]
+weeks = [11, 12, 14]
 
 [[skills]]
 key = "data_pipelines"
 name = "Data pipelines (batch & streaming)"
 baseline = 1
 target = 4
+market = ["Data pipelines / ETL"]
+weeks = [12, 18, 19]
 
 [[skills]]
 key = "distributed"
 name = "Distributed systems & system design"
 baseline = 2
 target = 4
+market = ["Distributed systems"]
+weeks = [20, 21]
 
 [[skills]]
 key = "ml"
 name = "ML fundamentals"
 baseline = 0
 target = 3
+market = ["ML fundamentals"]
+weeks = [22, 23]
 
 [[skills]]
 key = "knowledge_graphs"
 name = "Knowledge graphs & GraphRAG"
 baseline = 0
 target = 3
+market = ["Knowledge graphs"]
+weeks = [24]
 
 [[skills]]
 key = "typescript"
 name = "TypeScript & front-end basics"
 baseline = 0
 target = 2
+market = ["TypeScript / JavaScript"]
+weeks = [17]
 
 [[skills]]
 key = "communication"
 name = "Communication, writing & demos"
 baseline = 3
 target = 5
+market = ["Customer-facing"]
+weeks = [16]
 
 [[skills]]
 key = "discovery"
 name = "Customer discovery & problem decomposition"
 baseline = 2
 target = 4
+market = ["Customer discovery / scoping", "Adoption / change management"]
+weeks = [13, 14, 16]
 
 [[skills]]
 key = "interviewing"
@@ -629,3 +667,107 @@ resources = [
   { name = "GitHub: contributing to open source", url = "https://docs.github.com/en/get-started/exploring-projects-on-github/contributing-to-a-project" },
 ]
 deliverable = "A merged open-source PR, a talk proposal, and your written Year 2 plan."
+
+# ---------------------------------------------------------------- Interview drills (`fde drill`)
+# One rubric per kind, then the prompts. Add your own: any kind works once it has a rubric.
+[drill_rubrics]
+decomposition = [
+  "Asked who the users are and what they do today before proposing anything",
+  "Named assumptions and missing data out loud",
+  "Defined one success metric the customer already cares about",
+  "Ordered the work by risk and proposed a first version that fits in two weeks",
+  "Named at least two ways it could fail and how you would notice",
+]
+client = [
+  "Let the customer finish, then restated the problem in their words",
+  "Asked diagnostic questions before offering a fix",
+  "Owned the next step, with a date, without promising an outcome you do not control",
+  "Kept jargon out of the answer",
+  "Closed with who does what by when",
+]
+design = [
+  "Scoped a thin end-to-end version before adding components",
+  "Covered data flow, identity and access, and where customer data is stored",
+  "Covered evals, tracing and cost per request",
+  "Covered failure modes, rollback and human approval for write actions",
+  "Stated the trade-off behind each main choice",
+]
+build = [
+  "Clarified inputs, outputs and edge cases before typing",
+  "Had something running end to end in the first third of the time",
+  "Tested the messy cases, not only the happy path",
+  "Explained decisions while working",
+  "Said what you would do next with more time",
+]
+
+[[drills]]
+kind = "decomposition"
+minutes = 45
+prompt = "A hospital group says: 'Our discharge letters take too long. Can AI fix it?' Turn this into a scoped first project."
+probes = ["Who writes, checks and receives the letter?", "What does 'too long' mean: writing time, waiting time or bed days?", "Which mistakes would be unsafe, and who signs off?"]
+
+[[drills]]
+kind = "client"
+minutes = 20
+prompt = "The assistant you deployed last week gave a wrong refund policy to a real customer. The head of support is on the call and wants it switched off. Run the call."
+probes = ["How many answers were affected, and how would you find out?", "Is there a narrower option than switching it off?", "What will you send them today?"]
+
+[[drills]]
+kind = "design"
+minutes = 45
+prompt = "Design a document assistant for an insurer. Documents must stay in the insurer's own cloud account, and adjusters may only see claims in their region."
+probes = ["Where is access enforced: before retrieval or after?", "What happens when a document is deleted or a person changes region?", "How do you debug a bad answer without copying claim data out?"]
+
+[[drills]]
+kind = "build"
+minutes = 60
+prompt = "Write a script that merges two customer exports: a CSV with inconsistent date formats and a JSON file with duplicate ids. Print a clean table and a list of the rows you rejected, with reasons."
+probes = ["Which record wins when duplicates disagree?", "Is 03/04/2026 in March or April?", "How would this run every night?"]
+
+[[drills]]
+kind = "decomposition"
+minutes = 45
+prompt = "A freight company wants 'an agent that handles late shipments'. Decide what the agent should do, what it should not do, and what you would ship first."
+probes = ["Who acts on a late shipment today, and in which systems?", "Which actions cost money or cannot be undone?", "What share of cases follow the same few steps?"]
+
+[[drills]]
+kind = "client"
+minutes = 20
+prompt = "The pilot met its accuracy target, but only 6 of 40 analysts use the tool. The sponsor asks you why. Find out and agree a plan."
+probes = ["What did the 6 do differently?", "Where does the tool sit in the analysts' normal workflow?", "Which number would show real use, not logins?"]
+
+[[drills]]
+kind = "design"
+minutes = 45
+prompt = "Design an LLM gateway for a company with 30 teams and three model providers. Finance wants cost per team, and security wants a record of every request."
+probes = ["What do you log when prompts contain personal data?", "What happens when a provider is down or rate limited?", "How do you roll out a new model version safely?"]
+
+[[drills]]
+kind = "build"
+minutes = 60
+prompt = "Write a client for a paginated API that rate limits you and sometimes returns the same record twice. Save the results so that a second run continues where the first one stopped."
+probes = ["What is safe to retry?", "What state do you save, and when?", "How do you test this without the real API?"]
+
+[[drills]]
+kind = "decomposition"
+minutes = 45
+prompt = "A city council has 400,000 open service requests and says it wants 'better insight'. Find the decision that insight should change, then scope a first version."
+probes = ["Who would do something different on Monday morning?", "How reliable are the categories in the data?", "Which groups report less, and what does that do to the result?"]
+
+[[drills]]
+kind = "client"
+minutes = 20
+prompt = "Two days before go-live, the customer's security team says your service account has too much access. The sponsor asks you to go live anyway. Handle both."
+probes = ["Which permissions does the service really use?", "What can go live safely with less access?", "Who has the authority to accept the risk, and is it written down?"]
+
+[[drills]]
+kind = "design"
+minutes = 45
+prompt = "Design an agent that proposes changes to a customer's cloud infrastructure. A person must approve each change, and every step must be explainable to an auditor."
+probes = ["What exactly does the approver see?", "What if the infrastructure changes between approval and apply?", "How do you test it against prompt injection in resource names or tags?"]
+
+[[drills]]
+kind = "build"
+minutes = 60
+prompt = "Clone a small open-source web app that you have never seen. Add one field from the database through the API to the user interface, with a test."
+probes = ["How did you find the entry point?", "Which existing pattern did you copy, and why?", "What could this change break?"]

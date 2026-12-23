@@ -155,3 +155,33 @@ def rate_skill(conn: sqlite3.Connection, curriculum: dict, key: str, level: int,
         (key, level, day.isoformat(), note),
     )
     conn.commit()
+
+
+def skill_gaps(table: list[dict], checked: int, demand: list[tuple[str, int]], done: set[int]) -> list[dict]:
+    """Skills below target that recent ads ask for, most useful to study first.
+
+    Priority is the share of ads times the levels still missing. A skill with several market
+    keywords uses the most requested one, so an ad that mentions two of them is not counted twice.
+    """
+    counts, gaps = dict(demand), []
+    for skill in table:
+        missing = skill["target"] - skill["level"]
+        found = [counts[name] for name in skill.get("market", []) if name in counts]
+        if missing <= 0 or not found or not checked:
+            continue
+        share = max(found) / checked
+        gaps.append({**skill, "missing": missing, "share": share, "priority": share * missing,
+                     "todo": [n for n in skill.get("weeks", []) if n not in done]})
+    return sorted((g for g in gaps if g["share"]), key=lambda g: g["priority"], reverse=True)
+
+
+def pick_drill(curriculum: dict, day: dt.date, kind: str | None = None) -> dict:
+    """The interview drill for a day: the same one all day, then the next one in the list."""
+    drills = curriculum.get("drills", [])
+    if kind:
+        drills = [d for d in drills if d["kind"] == kind]
+    if not drills:
+        kinds = sorted({d["kind"] for d in curriculum.get("drills", [])})
+        raise LookupError(f"no drills of kind '{kind}' (known: {', '.join(kinds)})" if kinds
+                          else "curriculum.toml has no [[drills]]")
+    return drills[day.toordinal() % len(drills)]

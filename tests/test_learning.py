@@ -93,6 +93,34 @@ class LearningTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             learning.rate_skill(self.conn, CURRICULUM, "python", 6, START)
 
+    def test_skill_gaps_rank_by_demand_times_missing_levels(self):
+        table = [
+            {"key": "python", "level": 3, "target": 4, "market": ["Python"], "weeks": [1, 2]},
+            {"key": "evals", "level": 0, "target": 4, "market": ["Evals", "Tracing"], "weeks": [8]},
+            {"key": "cloud", "level": 5, "target": 4, "market": ["Cloud"], "weeks": [3]},  # above target
+            {"key": "graphs", "level": 0, "target": 3, "market": ["Graphs"], "weeks": [9]},  # no demand
+            {"key": "dsa", "level": 0, "target": 3},  # no market keywords
+            {"key": "sql", "level": 0, "target": 3, "market": ["Renamed"], "weeks": [5]},  # not in config
+        ]
+        demand = [("Python", 8), ("Cloud", 7), ("Evals", 5), ("Tracing", 2), ("Graphs", 0)]
+        gaps = learning.skill_gaps(table, 10, demand, done={1})
+        self.assertEqual([g["key"] for g in gaps], ["evals", "python"])
+        self.assertAlmostEqual(gaps[0]["priority"], 2.0)  # 5 of 10 ads x 4 levels, not 7 of 10
+        self.assertEqual(gaps[1]["todo"], [2])
+        self.assertEqual(learning.skill_gaps(table, 0, [], set()), [])
+
+    def test_pick_drill_is_stable_per_day_and_filters(self):
+        curriculum = {"drills": [{"kind": "client", "prompt": "a"}, {"kind": "design", "prompt": "b"},
+                                 {"kind": "client", "prompt": "c"}]}
+        week = [learning.pick_drill(curriculum, START + dt.timedelta(days=i)) for i in range(3)]
+        self.assertEqual({d["prompt"] for d in week}, {"a", "b", "c"})
+        self.assertEqual(learning.pick_drill(curriculum, START), week[0])
+        self.assertEqual(learning.pick_drill(curriculum, START, "design")["prompt"], "b")
+        with self.assertRaisesRegex(LookupError, "client, design"):
+            learning.pick_drill(curriculum, START, "cooking")
+        with self.assertRaises(LookupError):
+            learning.pick_drill({}, START)
+
 
 class ShippedFilesTest(unittest.TestCase):
     """The shipped curriculum.toml and config.example.toml must stay consistent as you edit them."""
@@ -133,9 +161,20 @@ class ShippedFilesTest(unittest.TestCase):
         for skill in self.curriculum["skills"]:
             self.assertIn(skill["baseline"], range(6))
             self.assertIn(skill["target"], range(6))
+            self.assertLessEqual(set(skill.get("market", [])), set(self.config["skill_keywords"]), skill["key"])
+            self.assertLessEqual(set(skill.get("weeks", [])), {w["n"] for w in self.curriculum["weeks"]}, skill["key"])
+            self.assertEqual("market" in skill, "weeks" in skill, skill["key"])
         for name in ("default", "sunday"):
             for line in self.curriculum["daily"][name]:
                 line.format(practice="x")  # raises if a placeholder is mistyped
+
+    def test_drills_have_probes_and_a_rubric(self):
+        rubrics = self.curriculum["drill_rubrics"]
+        self.assertEqual({d["kind"] for d in self.curriculum["drills"]}, set(rubrics))
+        for drill in self.curriculum["drills"]:
+            with self.subTest(prompt=drill["prompt"][:40]):
+                self.assertTrue(drill["prompt"] and drill["probes"] and rubrics[drill["kind"]])
+                self.assertGreater(drill["minutes"], 0)
 
     def test_region_patterns_on_real_location_strings(self):
         cases = {

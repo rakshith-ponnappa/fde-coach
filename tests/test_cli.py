@@ -64,6 +64,16 @@ class CliTest(unittest.TestCase):
         self.assertIn("unknown skill", out)
         self.assertEqual(self.run_cli("skills", "set", "python")[0], 2)
 
+    def test_drill(self):
+        code, out = self.run_cli("drill", "--kind", "client")
+        self.assertEqual(code, 0)
+        self.assertIn("INTERVIEW DRILL | client", out)
+        self.assertNotIn("[ ]", out)  # the checklist stays hidden until you ask for it
+        self.assertIn("[ ]", self.run_cli("drill", "--kind", "client", "--review")[1])
+        code, out = self.run_cli("drill", "--kind", "cooking")
+        self.assertEqual(code, 2)
+        self.assertIn("decomposition", out)
+
     def test_job_tracking_and_report(self):
         code, out = self.run_cli("jobs", "add", "Acme", "Forward Deployed Engineer",
                                  "https://example.com/jobs/1", "--location", "Dubai, UAE")
@@ -79,6 +89,7 @@ class CliTest(unittest.TestCase):
         self.assertEqual(self.run_cli("jobs", "show", "42")[0], 2)
         self.assertIn("linkedin.com/jobs/search", self.run_cli("jobs", "links")[1])
         self.assertIn("No job descriptions", self.run_cli("jobs", "skills")[1])
+        self.assertIn("No job descriptions", self.run_cli("jobs", "gap")[1])
 
         code, out = self.run_cli("report", "--write")
         self.assertEqual(code, 0)
@@ -109,6 +120,11 @@ class CliTest(unittest.TestCase):
         self.assertIn("JOB SEARCH", out)
         code, out = self.run_cli("jobs", "skills")
         self.assertIn("Python", out)
+        code, out = self.run_cli("jobs", "gap", "--tier", "a")
+        self.assertEqual(code, 0)
+        self.assertIn("1 tier A job ads", out)
+        self.assertRegex(out, r"evals +100% of ads +level 0 -> 4 +plan weeks: 8, 11")
+        self.assertNotIn("typescript", out)
         code, out = self.run_cli("init", "--start", "2026-11-01")
         self.assertIn("2026-11-01", out)
 
